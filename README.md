@@ -1,3 +1,16 @@
+> **XMOS fork.** This is the `xmos-4.1.2` branch of a fork of
+> [Mbed-TLS/mbedtls](https://github.com/Mbed-TLS/mbedtls), from the upstream tag
+> `mbedtls-4.1.2`. [lib_mbedtls](https://github.com/xross/lib_mbedtls) uses it as a submodule,
+> with the `xmos-1.1.2` branch of [xross/TF-PSA-Crypto](https://github.com/xross/TF-PSA-Crypto)
+> in place of the `tf-psa-crypto` submodule of this repository, which is unchanged from
+> upstream. The fork is in `xross` for now and will move before a release.
+>
+> The XMOS change adds function pointer group annotations. With them, the XMOS compiler
+> (XTC Tools) can calculate the stack of code that calls through function pointers. The macro
+> `MBEDTLS_FPTRGROUP(name)` comes from the TF-PSA-Crypto fork; `include/mbedtls/build_info.h`
+> makes it empty if TF-PSA-Crypto does not define it. There are no other changes. Each changed
+> file has a "Modified by XMOS" line.
+
 README for Mbed TLS
 ===================
 
