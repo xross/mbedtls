@@ -10,11 +10,19 @@
  *  Copyright The Mbed TLS Contributors
  *  SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later
  */
+/* Modified by XMOS: function pointer group annotations for XCORE stack calculation. */
 
 #ifndef MBEDTLS_BUILD_INFO_H
 #define MBEDTLS_BUILD_INFO_H
 
 #include "tf-psa-crypto/build_info.h"
+
+/* XCORE function pointer groups. The xmos- branch of the TF-PSA-Crypto fork
+ * defines MBEDTLS_FPTRGROUP(name). With an unmodified TF-PSA-Crypto, the
+ * macro is empty. */
+#if !defined(MBEDTLS_FPTRGROUP)
+#define MBEDTLS_FPTRGROUP(name)
+#endif
 
 /*
  * This set of compile-time defines can be used to determine the version number

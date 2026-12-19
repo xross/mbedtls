@@ -7,6 +7,7 @@
  *  Copyright The Mbed TLS Contributors
  *  SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later
  */
+/* Modified by XMOS: function pointer group annotations for XCORE stack calculation. */
 #ifndef MBEDTLS_SSL_MISC_H
 #define MBEDTLS_SSL_MISC_H
 
@@ -735,11 +736,15 @@ struct mbedtls_ssl_handshake_params {
     mbedtls_ssl_ciphersuite_t const *ciphersuite_info;
 
     MBEDTLS_CHECK_RETURN_CRITICAL
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_update_checksum")
     int (*update_checksum)(mbedtls_ssl_context *, const unsigned char *, size_t);
     MBEDTLS_CHECK_RETURN_CRITICAL
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_calc_verify")
     int (*calc_verify)(const mbedtls_ssl_context *, unsigned char *, size_t *);
     MBEDTLS_CHECK_RETURN_CRITICAL
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_calc_finished")
     int (*calc_finished)(mbedtls_ssl_context *, unsigned char *, int);
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_tls_prf")
     mbedtls_ssl_tls_prf_cb *tls_prf;
 
     /*

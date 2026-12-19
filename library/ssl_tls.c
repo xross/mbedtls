@@ -4,6 +4,7 @@
  *  Copyright The Mbed TLS Contributors
  *  SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later
  */
+/* Modified by XMOS: function pointer group annotations for XCORE stack calculation. */
 /*
  *  http://www.ietf.org/rfc/rfc2246.txt
  *  http://www.ietf.org/rfc/rfc4346.txt
@@ -432,7 +433,7 @@ static int ssl_tls12_populate_transform(mbedtls_ssl_transform *transform,
 #if defined(MBEDTLS_SSL_SOME_SUITES_USE_CBC_ETM)
                                         int encrypt_then_mac,
 #endif /* MBEDTLS_SSL_SOME_SUITES_USE_CBC_ETM */
-                                        ssl_tls_prf_t tls_prf,
+                                        MBEDTLS_FPTRGROUP("mbedtls_ssl_tls_prf") ssl_tls_prf_t tls_prf,
                                         const unsigned char randbytes[64],
                                         mbedtls_ssl_protocol_version tls_version,
                                         unsigned endpoint,
@@ -440,23 +441,29 @@ static int ssl_tls12_populate_transform(mbedtls_ssl_transform *transform,
 
 #if defined(PSA_WANT_ALG_SHA_256)
 MBEDTLS_CHECK_RETURN_CRITICAL
+MBEDTLS_FPTRGROUP("mbedtls_ssl_tls_prf")
 static int tls_prf_sha256(const unsigned char *secret, size_t slen,
                           const char *label,
                           const unsigned char *random, size_t rlen,
                           unsigned char *dstbuf, size_t dlen);
+MBEDTLS_FPTRGROUP("mbedtls_ssl_calc_verify")
 static int ssl_calc_verify_tls_sha256(const mbedtls_ssl_context *, unsigned char *, size_t *);
+MBEDTLS_FPTRGROUP("mbedtls_ssl_calc_finished")
 static int ssl_calc_finished_tls_sha256(mbedtls_ssl_context *, unsigned char *, int);
 
 #endif /* PSA_WANT_ALG_SHA_256*/
 
 #if defined(PSA_WANT_ALG_SHA_384)
 MBEDTLS_CHECK_RETURN_CRITICAL
+MBEDTLS_FPTRGROUP("mbedtls_ssl_tls_prf")
 static int tls_prf_sha384(const unsigned char *secret, size_t slen,
                           const char *label,
                           const unsigned char *random, size_t rlen,
                           unsigned char *dstbuf, size_t dlen);
 
+MBEDTLS_FPTRGROUP("mbedtls_ssl_calc_verify")
 static int ssl_calc_verify_tls_sha384(const mbedtls_ssl_context *, unsigned char *, size_t *);
+MBEDTLS_FPTRGROUP("mbedtls_ssl_calc_finished")
 static int ssl_calc_finished_tls_sha384(mbedtls_ssl_context *, unsigned char *, int);
 #endif /* PSA_WANT_ALG_SHA_384*/
 
@@ -466,13 +473,16 @@ static int ssl_tls12_session_load(mbedtls_ssl_session *session,
                                   size_t len);
 #endif /* MBEDTLS_SSL_PROTO_TLS1_2 */
 
+MBEDTLS_FPTRGROUP("mbedtls_ssl_update_checksum")
 static int ssl_update_checksum_start(mbedtls_ssl_context *, const unsigned char *, size_t);
 
 #if defined(PSA_WANT_ALG_SHA_256)
+MBEDTLS_FPTRGROUP("mbedtls_ssl_update_checksum")
 static int ssl_update_checksum_sha256(mbedtls_ssl_context *, const unsigned char *, size_t);
 #endif /* PSA_WANT_ALG_SHA_256*/
 
 #if defined(PSA_WANT_ALG_SHA_384)
+MBEDTLS_FPTRGROUP("mbedtls_ssl_update_checksum")
 static int ssl_update_checksum_sha384(mbedtls_ssl_context *, const unsigned char *, size_t);
 #endif /* PSA_WANT_ALG_SHA_384*/
 
@@ -482,7 +492,7 @@ int  mbedtls_ssl_tls_prf(const mbedtls_tls_prf_types prf,
                          const unsigned char *random, size_t rlen,
                          unsigned char *dstbuf, size_t dlen)
 {
-    mbedtls_ssl_tls_prf_cb *tls_prf = NULL;
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_tls_prf") mbedtls_ssl_tls_prf_cb *tls_prf = NULL;
 
     switch (prf) {
 #if defined(MBEDTLS_SSL_PROTO_TLS1_2)
@@ -7757,7 +7767,7 @@ static int ssl_tls12_populate_transform(mbedtls_ssl_transform *transform,
 #if defined(MBEDTLS_SSL_SOME_SUITES_USE_CBC_ETM)
                                         int encrypt_then_mac,
 #endif /* MBEDTLS_SSL_SOME_SUITES_USE_CBC_ETM */
-                                        ssl_tls_prf_t tls_prf,
+                                        MBEDTLS_FPTRGROUP("mbedtls_ssl_tls_prf") ssl_tls_prf_t tls_prf,
                                         const unsigned char randbytes[64],
                                         mbedtls_ssl_protocol_version tls_version,
                                         unsigned endpoint,

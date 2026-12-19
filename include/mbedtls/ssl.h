@@ -7,6 +7,7 @@
  *  Copyright The Mbed TLS Contributors
  *  SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later
  */
+/* Modified by XMOS: function pointer group annotations for XCORE stack calculation. */
 #ifndef MBEDTLS_SSL_H
 #define MBEDTLS_SSL_H
 #include "mbedtls/platform_util.h"
@@ -1438,6 +1439,7 @@ struct mbedtls_ssl_config {
 
 #if defined(MBEDTLS_SSL_SERVER_NAME_INDICATION)
     /** Callback for setting cert according to SNI extension                */
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_sni")
     int(*MBEDTLS_PRIVATE(f_sni))(void *, mbedtls_ssl_context *, const unsigned char *, size_t);
     void *MBEDTLS_PRIVATE(p_sni);                    /*!< context for SNI callback           */
 #endif
@@ -1665,8 +1667,11 @@ struct mbedtls_ssl_context {
     void *MBEDTLS_PRIVATE(p_vrfy);                   /*!< context for X.509 verify callback */
 #endif
 
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_bio_send")
     mbedtls_ssl_send_t *MBEDTLS_PRIVATE(f_send); /*!< Callback for network send */
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_bio_recv")
     mbedtls_ssl_recv_t *MBEDTLS_PRIVATE(f_recv); /*!< Callback for network receive */
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_bio_recv_timeout")
     mbedtls_ssl_recv_timeout_t *MBEDTLS_PRIVATE(f_recv_timeout);
     /*!< Callback for network receive with timeout */
 
@@ -1712,7 +1717,9 @@ struct mbedtls_ssl_context {
      */
     void *MBEDTLS_PRIVATE(p_timer);              /*!< context for the timer callbacks */
 
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_set_timer")
     mbedtls_ssl_set_timer_t *MBEDTLS_PRIVATE(f_set_timer);       /*!< set timer callback */
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_get_timer")
     mbedtls_ssl_get_timer_t *MBEDTLS_PRIVATE(f_get_timer);       /*!< get timer callback */
 
     /*
@@ -1877,6 +1884,7 @@ struct mbedtls_ssl_context {
 #endif /* MBEDTLS_SSL_DTLS_CONNECTION_ID */
 
     /** Callback to export key block and master secret                      */
+    MBEDTLS_FPTRGROUP("mbedtls_ssl_export_keys")
     mbedtls_ssl_export_keys_t *MBEDTLS_PRIVATE(f_export_keys);
     void *MBEDTLS_PRIVATE(p_export_keys);            /*!< context for key export callback    */
 

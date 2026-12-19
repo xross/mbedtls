@@ -4,6 +4,7 @@
  *  Copyright The Mbed TLS Contributors
  *  SPDX-License-Identifier: Apache-2.0 OR GPL-2.0-or-later
  */
+/* Modified by XMOS: function pointer group annotations for XCORE stack calculation. */
 /*
  *  The ITU-T X.509 standard defines a certificate format for PKI.
  *
@@ -878,7 +879,7 @@ static int x509_get_certificate_policies(unsigned char **p,
 static int x509_get_crt_ext(unsigned char **p,
                             const unsigned char *end,
                             mbedtls_x509_crt *crt,
-                            mbedtls_x509_crt_ext_cb_t cb,
+                            MBEDTLS_FPTRGROUP("mbedtls_x509_crt_ext_cb") mbedtls_x509_crt_ext_cb_t cb,
                             void *p_ctx)
 {
     int ret = MBEDTLS_ERR_ERROR_CORRUPTION_DETECTED;
@@ -3101,7 +3102,7 @@ static void x509_crt_verify_name(const mbedtls_x509_crt *crt,
 static int x509_crt_merge_flags_with_cb(
     uint32_t *flags,
     const mbedtls_x509_crt_verify_chain *ver_chain,
-    int (*f_vrfy)(void *, mbedtls_x509_crt *, int, uint32_t *),
+    MBEDTLS_FPTRGROUP("mbedtls_x509_vrfy") int (*f_vrfy)(void *, mbedtls_x509_crt *, int, uint32_t *),
     void *p_vrfy)
 {
     int ret = MBEDTLS_ERR_ERROR_CORRUPTION_DETECTED;
